@@ -1,7 +1,7 @@
 {
   "expo": {
-    "name": "Smart-Translator",
-    "slug": "Smart-Translator",
+    "name": "Smart Translator",
+    "slug": "SmartTranslator",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icons/app-icon.png",

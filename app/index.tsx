@@ -159,14 +159,17 @@ export default function Index() {
   };
 
   function openLangSelector() {
-    // setChoosingSource(isSource);
     setLangModalOpen(true);
   }
 
   function pickLanguage(lang: string) {
-    // if (choosingSource) setSourceLang(lang);
     setTargetLang(lang);
     setLangModalOpen(false);
+  }
+
+  function handleModalClose() {
+    setLangModalOpen(false);
+    setLanguages(LANGUAGES);
   }
 
   const translateBtnScale = translateBtnAnim.interpolate({
@@ -261,6 +264,7 @@ export default function Index() {
                     onPress={() => {
                       setInput("");
                       setOutput("");
+                      handleModalClose()
                     }}
                     className="p-2 rounded-lg bg-white/6"
                   >
@@ -343,7 +347,7 @@ export default function Index() {
                       className="bg-white/5 rounded-xl px-4 py-2 mb-4 text-white"
                       onChangeText={(text) => {
                         const filtered = LANGUAGES.filter((l) =>
-                          l.startsWith(text.toLowerCase())
+                          l.startsWith(text.trim().toLowerCase())
                         );
                         setLanguages(filtered);
                       }}
